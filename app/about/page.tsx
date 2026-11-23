@@ -51,7 +51,7 @@ export default function AboutPage() {
               </p>
               <div className="grid grid-cols-3 gap-2 sm:gap-4">
                 {([
-                  { value: "350+", label: "Families Served" },
+                  { value: "400+", label: "Families Served" },
                   { value: "52",   label: "Weeks / Year" },
                   { value: "100%", label: "To Families" },
                 ] as { value: string; label: string }[]).map(({ value, label }) => (

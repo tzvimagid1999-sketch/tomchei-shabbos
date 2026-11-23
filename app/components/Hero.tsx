@@ -46,7 +46,7 @@ export default function Hero() {
         {/* Stats */}
         <div className="mt-16 grid grid-cols-3 gap-6 max-w-lg mx-auto">
           {[
-            { emoji: "👨‍👩‍👧‍👦", value: "350", label: "Families Helped" },
+            { emoji: "👨‍👩‍👧‍👦", value: "400", label: "Families Helped" },
             { emoji: "🍽️",        value: "10K+", label: "Meals Provided" },
             { emoji: "🙌",        value: "200+", label: "Volunteers" },
           ].map(({ emoji, value, label }) => (

@@ -292,7 +292,11 @@ export default function DonatePage() {
         <div id="donate-section" className="max-w-6xl mx-auto px-4 sm:px-6 mb-16 sm:mb-20">
           <div className="flex flex-wrap justify-center gap-4 sm:gap-6">
             {/* Weekly gifts offer the three "family for a week" tiers; month/year tiers don't fit a weekly charge. */}
-            {(frequency === "weekly" ? amounts.slice(0, 3) : amounts).map((a) => {
+            {(frequency === "weekly" ? amounts.slice(0, 3) : amounts)
+              // Largest first for one-time and weekly. Monthly is already listed biggest-to-smallest (its per-month amounts fall as the term gets longer).
+              .slice()
+              .sort((a, b) => (frequency === "monthly" ? b.monthlyValue - a.monthlyValue : b.value - a.value))
+              .map((a) => {
               const tierValue = frequency === "monthly" ? a.monthlyValue : a.value;
               const active = selected === tierValue && !custom;
               return (

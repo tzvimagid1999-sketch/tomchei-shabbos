@@ -2,8 +2,8 @@
 import { useEffect, useRef, useState } from "react";
 
 const stats = [
-  { value: 350,   suffix: "+",  label: "Families Served",      accent: false },
-  { value: 12116, suffix: "",   label: "Pounds of Food Weekly", accent: true  },
+  { value: 400,   suffix: "+",  label: "Families Served",      accent: false },
+  { value: 15000, suffix: "+",  label: "Pounds of Food Weekly", accent: true  },
   { value: 100,   suffix: "+",  label: "Volunteers",            accent: false },
   { value: 4000,  suffix: "",   label: "Sq Ft Warehouse",       accent: true  },
 ];
