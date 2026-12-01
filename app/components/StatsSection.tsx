@@ -1,5 +1,8 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
+import { Noto_Serif } from "next/font/google";
+
+const numberFont = Noto_Serif({ subsets: ["latin"], weight: "400" });
 
 const stats = [
   { value: 400,   suffix: "+",  label: "Families Served",      accent: false },
@@ -44,7 +47,7 @@ function Counter({ value, suffix, label, accent }: { value: number; suffix: stri
 
   return (
     <div ref={ref} className="text-center py-12 px-6 bg-[#FEFCF7]">
-      <div className={`font-pt-serif text-5xl sm:text-6xl font-normal mb-3 tabular-nums ${
+      <div className={`${numberFont.className} text-5xl sm:text-6xl font-normal mb-3 tabular-nums ${
         accent ? "text-[#F5A020]" : "text-[#1AABAB]"
       }`}>
         {count.toLocaleString()}{suffix}
