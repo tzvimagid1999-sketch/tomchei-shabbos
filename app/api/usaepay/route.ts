@@ -2,7 +2,7 @@ import { NextRequest, NextResponse } from "next/server";
 import crypto from "crypto";
 import { sendMail, sendHonoreeNotification, escapeHtml } from "../../lib/mailer";
 import { wallTag, companyTag, anonTag, newAnonId } from "../../lib/donor-wall";
-import { verifyTurnstile } from "../../lib/turnstile";
+import { verifyRecaptcha } from "../../lib/recaptcha";
 import { checkBotId } from "botid/server";
 import { notifySmsOptIn } from "../../lib/sms-optin";
 
@@ -22,7 +22,7 @@ export async function POST(req: NextRequest) {
       );
     }
 
-    const { amount, paymentKey, firstName, lastName, name, email, phone, street, city, state, zip, campaign, subCampaign, company, displayName, anonymous, honoreeType, honoreeName, honoreeEmail, turnstileToken, smsConsent } = await req.json();
+    const { amount, paymentKey, firstName, lastName, name, email, phone, street, city, state, zip, campaign, subCampaign, company, displayName, anonymous, honoreeType, honoreeName, honoreeEmail, recaptchaToken, smsConsent } = await req.json();
 
     const numericAmount = Number(amount);
     if (!numericAmount || numericAmount < 1) {
@@ -36,7 +36,7 @@ export async function POST(req: NextRequest) {
     if ((await checkBotId()).isBot) {
       return NextResponse.json({ error: "Verification failed. Please refresh the page and try again." }, { status: 403 });
     }
-    const humanVerified = await verifyTurnstile(turnstileToken, req.headers.get("x-forwarded-for") || undefined);
+    const humanVerified = await verifyRecaptcha(recaptchaToken);
     if (!humanVerified) {
       return NextResponse.json({ error: "Verification failed. Please refresh the page and try again." }, { status: 400 });
     }

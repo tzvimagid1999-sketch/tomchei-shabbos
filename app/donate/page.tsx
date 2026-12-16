@@ -115,7 +115,7 @@ export default function DonatePage() {
   const [error, setError] = useState("");
   const [success, setSuccess] = useState(false);
   const [scriptReady, setScriptReady] = useState(false);
-  const [turnstileToken, setTurnstileToken] = useState("");
+  const [captchaToken, setCaptchaToken] = useState("");
   // Unchecked by default: text-message consent must be a deliberate tap.
   const [smsConsent, setSmsConsent] = useState(false);
 
@@ -129,15 +129,22 @@ export default function DonatePage() {
   const inputClass =
     "w-full border-2 border-[#E5E5E5] rounded-lg px-4 py-3 focus:outline-none focus:ring-2 focus:ring-[#1AABAB] focus:border-transparent bg-white text-[#2D2D2D]";
 
-  // Cloudflare Turnstile calls this by name (data-callback) once the widget's
-  // challenge completes, handing back the token the charge routes verify.
+  // Draw the reCAPTCHA box ourselves once both Google's script and the box's
+  // container exist; auto-render misses it when arriving from another page.
+  const captchaRef = useRef<HTMLDivElement>(null);
+  const captchaId = useRef<number | null>(null);
   useEffect(() => {
-    (window as unknown as Record<string, unknown>).onTurnstileSuccess = (token: string) => setTurnstileToken(token);
-    (window as unknown as Record<string, unknown>).onTurnstileExpired = () => setTurnstileToken("");
-    return () => {
-      delete (window as unknown as Record<string, unknown>).onTurnstileSuccess;
-      delete (window as unknown as Record<string, unknown>).onTurnstileExpired;
-    };
+    const timer = setInterval(() => {
+      const el = captchaRef.current;
+      const g = (window as unknown as { grecaptcha?: { render?: (el: HTMLElement, opts: object) => number } }).grecaptcha;
+      if (!el || !g?.render || el.childElementCount > 0) return;
+      captchaId.current = g.render(el, {
+        sitekey: process.env.NEXT_PUBLIC_RECAPTCHA_SITE_KEY?.trim(),
+        callback: (token: string) => setCaptchaToken(token),
+        "expired-callback": () => setCaptchaToken(""),
+      });
+    }, 300);
+    return () => clearInterval(timer);
   }, []);
 
   // pay.js is often already cached from a previous page, so it can finish
@@ -190,7 +197,7 @@ export default function DonatePage() {
       setError("The payment form is still loading. Please try again in a moment.");
       return;
     }
-    if (!turnstileToken) {
+    if (!captchaToken) {
       setError("Please complete the verification check above before donating.");
       return;
     }
@@ -225,7 +232,7 @@ export default function DonatePage() {
         body: JSON.stringify({
           amount: donationAmount,
           paymentKey, name, email, phone, street, city, state, zip,
-          turnstileToken,
+          recaptchaToken: captchaToken,
           smsConsent: phone.trim() ? smsConsent : false,
           ...(frequency === "weekly" ? { interval: "weekly" } : {}),
           ...(frequency !== "once" && splitMonths ? { numPayments: splitMonths } : {}),
@@ -245,10 +252,11 @@ export default function DonatePage() {
       setError(err instanceof Error ? err.message : "Something went wrong.");
     }
     setLoading(false);
-    // A Turnstile token is single-use — reset the widget so a retry gets a
-    // fresh one, rather than a stale token failing silently.
-    (window as unknown as { turnstile?: { reset: () => void } }).turnstile?.reset();
-    setTurnstileToken("");
+    // A reCAPTCHA token is single-use — reset the box so a retry gets a new one.
+    if (captchaId.current !== null) {
+      (window as unknown as { grecaptcha?: { reset: (id: number) => void } }).grecaptcha?.reset(captchaId.current);
+    }
+    setCaptchaToken("");
   };
 
   if (success) {
@@ -273,7 +281,7 @@ export default function DonatePage() {
     <main className="min-h-screen pb-16 bg-white">
       <div className="relative z-10">
         <Script src="https://www.usaepay.com/js/v2/pay.js" onLoad={() => setScriptReady(true)} />
-        <Script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer />
+        <Script src="https://www.google.com/recaptcha/api.js?render=explicit" async defer />
 
         {/* Hero */}
         <section className="relative min-h-[300px] flex items-center justify-center text-center overflow-hidden">
@@ -445,12 +453,7 @@ export default function DonatePage() {
               {error && <p className="text-red-500 text-sm">{error}</p>}
 
               <div className="flex justify-center">
-                <div
-                  className="cf-turnstile"
-                  data-sitekey={process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY}
-                  data-callback="onTurnstileSuccess"
-                  data-expired-callback="onTurnstileExpired"
-                />
+                <div ref={captchaRef} />
               </div>
 
               <div className="mt-6">
@@ -458,7 +461,7 @@ export default function DonatePage() {
               </div>
 
               <button type="submit"
-                disabled={loading || !name || !email || !street || !city || state.length < 2 || zip.length < 5 || donationAmount < 1 || !scriptReady || !turnstileToken}
+                disabled={loading || !name || !email || !street || !city || state.length < 2 || zip.length < 5 || donationAmount < 1 || !scriptReady || !captchaToken}
                 className="w-full bg-[#F5A020] hover:bg-[#D48810] text-white py-4 rounded-lg font-bold text-lg transition-all duration-300 shadow-lg hover:shadow-xl disabled:opacity-50 mt-8 flex items-center justify-center gap-2">
                 <Lock className="w-4 h-4" />
                 {loading
