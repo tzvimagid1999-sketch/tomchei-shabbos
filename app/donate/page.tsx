@@ -233,6 +233,8 @@ export default function DonatePage() {
           ...(honoreeType === "honor" && honoreeEmail ? { honoreeEmail } : {}),
         }),
       });
+      // The firewall's "too many tries" reply isn't JSON, so handle it first.
+      if (res.status === 429) throw new Error("Too many tries. Please wait a few minutes.");
       const data = await res.json();
       if (!res.ok || !data.success) {
         throw new Error(data.error || "Your donation could not be processed.");
