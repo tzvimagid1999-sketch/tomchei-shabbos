@@ -4,6 +4,7 @@ import { sendMonthlyConfirmation, sendScheduleFailureAlert } from "../../../lib/
 import { sendHonoreeNotification } from "../../../lib/mailer";
 import { wallTag, companyTag, anonTag, newAnonId, pledgeTag, PLEDGED_TAG } from "../../../lib/donor-wall";
 import { verifyTurnstile } from "../../../lib/turnstile";
+import { checkBotId } from "botid/server";
 import { notifySmsOptIn } from "../../../lib/sms-optin";
 
 // Sets up a MONTHLY recurring donation. Per USAePay support, this is a 3-step
@@ -39,6 +40,10 @@ export async function POST(req: NextRequest) {
       return NextResponse.json({ error: "Missing card details." }, { status: 400 });
     }
 
+    // Second layer: refuse automated browsers before anything reaches the card processor.
+    if ((await checkBotId()).isBot) {
+      return NextResponse.json({ error: "Verification failed. Please refresh the page and try again." }, { status: 403 });
+    }
     const humanVerified = await verifyTurnstile(turnstileToken, req.headers.get("x-forwarded-for") || undefined);
     if (!humanVerified) {
       return NextResponse.json({ error: "Verification failed. Please refresh the page and try again." }, { status: 400 });
