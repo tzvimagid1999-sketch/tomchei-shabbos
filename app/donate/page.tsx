@@ -321,10 +321,10 @@ export default function DonatePage() {
                   }}
                   className="group bg-white rounded-[20px] p-5 sm:p-8 text-left transition-all duration-300 hover:shadow-xl hover:-translate-y-2 border-2 border-[#1AABAB] w-full sm:w-[calc(50%-0.75rem)] lg:w-[calc(25%-1.125rem)]"
                   style={{ background: active ? "#F0FBFB" : "#FFFFFF" }}>
-                  <p className="font-bold text-4xl sm:text-5xl text-[#1AABAB] mb-3 sm:mb-4">
+                  <p className="lining-nums font-playfair font-semibold text-5xl sm:text-6xl text-[#1AABAB] mb-3 sm:mb-4">
                     {frequency === "monthly" ? `$${a.monthlyValue}/mo` : frequency === "weekly" ? `${a.label}/wk` : a.label}
                   </p>
-                  <h3 className="text-base sm:text-lg font-bold text-[#2D2D2D] mb-2 sm:mb-3 leading-snug">
+                  <h3 className="text-base sm:text-lg font-light text-[#2D2D2D] mb-2 sm:mb-3 leading-snug" style={{ fontFamily: "var(--font-inter), sans-serif" }}>
                     {frequency === "monthly" ? `Per year: $${(a.monthlyValue * 12).toLocaleString()}` : a.title}
                   </h3>
                   {active && (
@@ -469,7 +469,7 @@ export default function DonatePage() {
                   : donationAmount < 1
                     ? "Choose an amount to continue"
                     : isRecurringFreq
-                      ? `Give $${donationAmount}/Month`
+                      ? `Give $${donationAmount}/${frequency === "weekly" ? "Week" : "Month"}`
                       : `Donate $${donationAmount} Securely`}
               </button>
 
