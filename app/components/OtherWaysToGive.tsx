@@ -119,7 +119,8 @@ function CheckRow() {
 export default function OtherWaysToGive() {
   return (
     <div className="max-w-md mx-auto">
-      <p className="text-xs font-bold uppercase tracking-widest text-[#1AABAB] mb-3 text-center">Other Ways to Give</p>
+      <p className="text-xs font-bold uppercase tracking-widest text-[#1AABAB] mb-1 text-center">Other Ways to Give</p>
+      <p className="font-playfair italic text-lg text-[#2D2D2D]/70 mb-4 text-center">Your part in someone&rsquo;s Shabbos.</p>
       <div className="space-y-3">
         {methods.map((m) => (
           <a key={m.name} href={m.href} target="_blank" rel="noopener noreferrer"

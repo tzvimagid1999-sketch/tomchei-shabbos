@@ -87,6 +87,7 @@ export default function VolunteerPage() {
         <div className="absolute inset-0 bg-[#1AABAB]/25" />
         <div className="relative z-10 max-w-4xl mx-auto px-6">
           <h1 className="font-playfair text-5xl sm:text-6xl lg:text-7xl font-bold text-white my-4 leading-[1.08]">Volunteer With Us</h1>
+          <p className="text-white/90 text-lg max-w-xl mx-auto leading-relaxed">From the donor to the driver, everyone has a part.</p>
         </div>
       </section>
 

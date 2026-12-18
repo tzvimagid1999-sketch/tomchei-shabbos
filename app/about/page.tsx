@@ -92,9 +92,10 @@ export default function AboutPage() {
       {/* Story */}
       <section className="bg-[#FDF9F7] pt-24 pb-6">
         <div className="max-w-6xl mx-auto px-6">
-          <p className="text-center font-playfair italic text-2xl sm:text-3xl text-[#0F9FAE] mb-16 leading-relaxed">
+          <p className="text-center font-playfair italic text-2xl sm:text-3xl text-[#0F9FAE] mb-3 leading-relaxed">
             &ldquo;Every family deserves to experience Shabbos with dignity.&rdquo;
           </p>
+          <p className="text-center font-manrope font-light text-lg text-[#495057] mb-16">It takes all of us to fill a Shabbos table.</p>
           <div className="grid lg:grid-cols-2 gap-16 items-stretch">
             <div className="flex flex-col gap-7 lg:h-full">
               <div className="rounded-2xl overflow-hidden h-96 relative shadow-lg shrink-0">
@@ -162,6 +163,7 @@ export default function AboutPage() {
       {/* CTA */}
       <section className="relative bg-[#0F9FAE] py-24 text-center overflow-hidden">
         <div className="relative z-10 max-w-xl mx-auto px-6">
+          <p className="font-playfair italic text-2xl text-white/90 mb-3">Every gift, every hand, every delivery matters.</p>
           <h2 className="font-playfair text-5xl sm:text-6xl font-bold text-white mb-4 leading-[1.1]">Join Our Mission</h2>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
             <Link href={DONATE_HREF}

@@ -134,7 +134,8 @@ export default function Home() {
       {/* CTA banner */}
       <section className="relative bg-[#1AABAB] py-10 overflow-hidden">
         <div className="relative z-10 max-w-2xl mx-auto px-6 text-center">
-          <h2 className="font-playfair text-4xl font-bold text-white mt-6 mb-4">Make This Shabbos Special!</h2>
+          <p className="font-playfair italic text-2xl sm:text-3xl text-white/95 mt-4 mb-2">Everyone has a part. What&rsquo;s yours?</p>
+          <h2 className="font-playfair text-4xl font-bold text-white mt-2 mb-4">Make This Shabbos Special!</h2>
           <p className="text-white/90 mb-10 text-lg leading-relaxed font-playfair italic">
             Join our family of supporters helping Florida families celebrate Shabbos with dignity and joy.
           </p>
