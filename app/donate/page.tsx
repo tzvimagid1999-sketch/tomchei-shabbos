@@ -1,6 +1,5 @@
 "use client";
 import { useState, useEffect, useRef } from "react";
-import Image from "next/image";
 import Script from "next/script";
 import { Lock, CheckCircle } from "lucide-react";
 import confetti from "canvas-confetti";
@@ -284,14 +283,11 @@ export default function DonatePage() {
         <Script src="https://www.google.com/recaptcha/api.js?render=explicit" async defer />
 
         {/* Hero */}
-        <section className="relative min-h-[300px] flex items-center justify-center text-center overflow-hidden">
-          <Image src="/donate-header.jpg" alt="Tomchei Shabbos volunteers with food"
-            fill className="object-cover" style={{ objectPosition: "center 48%" }} priority sizes="100vw" />
-          <div className="absolute inset-0 bg-[#1AABAB]/25" />
+        <section className="relative min-h-[300px] flex items-center justify-center text-center overflow-hidden bg-[#1AABAB]">
           <div className="relative z-10 max-w-4xl mx-auto px-6">
             <h1 className="font-playfair text-5xl sm:text-6xl lg:text-7xl font-bold text-white mt-4 mb-5 leading-[1.08]">Donate Today</h1>
             <p className="text-white/90 text-lg max-w-xl mx-auto leading-relaxed">
-              Your gift puts food on a family&apos;s Shabbos table this week. Every dollar counts.
+              From the donor to the driver, everyone has a part.
             </p>
           </div>
         </section>
@@ -299,8 +295,11 @@ export default function DonatePage() {
         <div className="h-8 sm:h-10" />
 
         {/* Sponsorship tier cards */}
-        <div id="donate-section" className="max-w-6xl mx-auto px-4 sm:px-6 mb-16 sm:mb-20">
-          <div className="flex flex-wrap justify-center gap-4 sm:gap-6">
+        <div id="donate-section" className="relative isolate max-w-6xl mx-auto px-4 sm:px-6 py-10 sm:py-14 mb-12 sm:mb-16">
+          {/* Full-width faded photo behind the amounts */}
+          <div aria-hidden className="absolute inset-y-0 left-1/2 -z-10 w-screen -translate-x-1/2 bg-cover bg-[position:center_35%]"
+            style={{ backgroundImage: "linear-gradient(rgba(255,255,255,0.80), rgba(255,255,255,0.80)), url('/photos/boys-filling-boxes.jpg')" }} />
+          <div className="flex flex-wrap justify-center gap-3 sm:gap-4">
             {/* Weekly gifts offer the three "family for a week" tiers; month/year tiers don't fit a weekly charge. */}
             {(frequency === "weekly" ? amounts.slice(0, 3) : amounts)
               // Largest first for one-time and weekly. Monthly is already listed biggest-to-smallest (its per-month amounts fall as the term gets longer).
@@ -319,12 +318,11 @@ export default function DonatePage() {
                       document.getElementById("donation-amount-bar")?.scrollIntoView({ behavior: "smooth", block: "center" });
                     });
                   }}
-                  className="group bg-white rounded-[20px] p-5 sm:p-8 text-left transition-all duration-300 hover:shadow-xl hover:-translate-y-2 border-2 border-[#1AABAB] w-full sm:w-[calc(50%-0.75rem)] lg:w-[calc(25%-1.125rem)]"
-                  style={{ background: active ? "#F0FBFB" : "#FFFFFF" }}>
-                  <p className="lining-nums font-playfair font-semibold text-5xl sm:text-6xl text-[#1AABAB] mb-3 sm:mb-4">
+                  className={`group rounded-lg px-4 py-4 sm:px-5 sm:py-5 text-left transition-colors duration-200 border backdrop-blur-[2px] w-full sm:w-[calc(50%-0.5rem)] lg:w-[calc(25%-0.75rem)] ${active ? "border-[#1AABAB] bg-white/90" : "border-[#1AABAB]/25 bg-white/70 hover:border-[#1AABAB]/60"}`}>
+                  <p className="lining-nums font-playfair font-light text-5xl sm:text-6xl text-[#1AABAB] mb-1 sm:mb-2">
                     {frequency === "monthly" ? `$${a.monthlyValue}/mo` : frequency === "weekly" ? `${a.label}/wk` : a.label}
                   </p>
-                  <h3 className="text-base sm:text-lg font-light text-[#2D2D2D] mb-2 sm:mb-3 leading-snug" style={{ fontFamily: "var(--font-inter), sans-serif" }}>
+                  <h3 className="text-sm sm:text-base font-light text-[#2D2D2D]/80 mb-1 sm:mb-2 leading-snug" style={{ fontFamily: "var(--font-inter), sans-serif" }}>
                     {frequency === "monthly" ? `Per year: $${(a.monthlyValue * 12).toLocaleString()}` : a.title}
                   </h3>
                   {active && (
